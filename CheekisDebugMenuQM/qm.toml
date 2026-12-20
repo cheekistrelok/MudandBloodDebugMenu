@@ -1,0 +1,10 @@
+[manifest]
+version = "1.7.5"
+priority = 40
+
+[[patches]]
+[patches.module]
+name = "cheekis_debug_menu"
+source = "cheekis_debug_menu.lua"
+before = "main.lua"
+load_now = true

@@ -1,0 +1,26 @@
+{
+  "$schema": "../../Quartermaster/schemas/mod.schema.json",
+  "schema_version": 1,
+  "id": "cheekisdebugmenuqm",
+  "name": "CheekisDebugMenuQM",
+  "version": "1.7.5",
+  "authors": [
+    "Unknown Author"
+  ],
+  "description": "",
+  "category": "Other",
+  "tags": [],
+  "load_priority": 40,
+  "game_version": ">=0.5.3",
+  "entry_patch": "qm.toml",
+  "update_keys": [],
+  "relationships": {
+    "requires": {},
+    "recommends": {},
+    "suggests": {},
+    "conflicts": {},
+    "load_after": [],
+    "load_before": [],
+    "provides": []
+  }
+}
