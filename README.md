@@ -1,63 +1,50 @@
-Adds a debug menu for help with testing mods.
+# Cheeki's Debug Menu for Mud and Blood
 
-Mainly for campaign, not tested in classic.
+Press **F7** at the main menu to set up a campaign test or open a blank battlefield. Press **F7** during a battle to place units, vehicles, pickups and structures, or to target support effects.
 
-DO NOT USE WITH YOUR REGULAR PROFILE. BACKUP YOUR SAVE.
+**Use a separate test profile and back up your save first.** Campaign settings and Recon profile edits can change your progress. The menu is designed primarily for Campaign. Classic has dedicated tools, but wider Classic compatibility is untested.
 
-Installation instructions
+## Install
 
-Unzip and drag into mods folder.
+1. Install [QuarterMaster](https://github.com/Gamiseus/QuarterMaster) for Mud and Blood.
+2. In **Mods > Browse**, search for **CheekisDebugMenuQM**. Alternatively, download the [v1.7.5 mod ZIP](https://github.com/cheekistrelok/MudandBloodDebugMenu/releases/download/v1.7.5/CheekisDebugMenuQM_v1.7.5.zip) and import it into QuarterMaster.
+3. Enable the mod in your test profile, launch the game and press **F7**.
 
-Main features
+## Try a quick test
 
-Press F7 to open the debug menu, which will be different depending on if you are in the menu or in-game.
+Choose **Test Map** from the F7 menu to start with a separate squad on a blank field. Open F7 again, select **Spawn soldiers**, choose a unit and click the field to place it. Click again for another copy. Press **F7** to stop placement. When you're finished, open the menu and choose **Leave Test Map**.
 
-Menu options
+## Campaign setup
 
+![The main menu with the biome selector open and campaign mission numbers beside each location](docs/campaign-menu.webp)
 
-Change the campaign difficulty
+| Tool | What it changes |
+| --- | --- |
+| Battle conditions | Randomize the conditions or choose three specific ones, including registered custom conditions. Applying changes rebuilds the map. |
+| Biome | Jump to a campaign location while preserving how far ahead or behind schedule you are. |
+| Days ahead / behind | Adjust campaign timing independently of the biome. |
+| Difficulty (NG+) | Change the New Game Plus difficulty for testing. |
 
-Modify days ahead
+## Battlefield tools
 
-Select biome
+![The in-game F7 menu showing the soldier, vehicle, weapon, loot and support categories](docs/battlefield-menu.webp)
 
-Randomize battle conditions and refresh map, or select 3 specific conditions
+Use the mouse wheel to browse long lists. The available choices depend on the game mode and loaded mods.
 
-Test map, a blank field for spawning stuff on
+- **Spawn soldiers** places Allied or Axis troops.
+- **Spawn vehicles** places vehicles controlled by the game's AI.
+- **Spawn weapons** and **Spawn loot** put pickups on the ground.
+- **Spawn support** targets each click with an airburst, Dev blast, fire, smoke or a supply drop.
+- **Place structure** adds battlefield objects. Right-click, press **Esc** or press **F7** to stop placing them.
 
-Ingame options
+The menu builds its lists from game data and can pick up content from other mods. If you're testing custom battle conditions, check that their IDs are unique.
 
-Spawn any axis or allied unit
+## Mode-specific tools
 
-Spawn any axis or allied vehicle
+**Classic** · During a Classic battle, add 5 tactical points or trigger a blitz wave. Refresh the wave list to pick up waves registered by other mods.
 
-Spawn any loot
+**[Recon](https://github.com/cheekistrelok/MudandBloodRecon)** · With Recon v0.41.1 or later enabled, open **F7 > Recon** between missions. Add 25 intel, raise or lower heat by 10 points, or change the profile rank. Changing rank sets career XP to the start of that rank and updates weapon and pistol unlocks without sending a promotion memo.
 
-Spawn any weapon
+## Credits
 
-Dev blast (precision strike), smoke, airburst, fire supply crate
-
-+5 tp in classic
-
-Structure placer, place any object in the game
-
-Menu should pull from the game and other mods so modded and future updated weapons, vehicles, units, and loot will automatically be added to the spawn menu.
-
-Any biomes added in future updates or mods should also be automatically added to the menu.
-
-Battle condition mods should also be automatically added to the randomization (needs testing and possibly a future framework), although beware of duplicate battle condition IDs.
-
-
-Requirements
-
-QuarterMaster mod loader for mud and blood.
-
-https://github.com/Gamiseus/QuarterMaster
-
-
-Shout outs
-
-Gamiseus for creating the mod loader.
-
-Urb!!
-
+Thanks to Urb for Mud and Blood and to Gamiseus for QuarterMaster.
