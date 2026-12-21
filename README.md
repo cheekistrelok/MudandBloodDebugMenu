@@ -9,7 +9,7 @@ In Trench mode, press **F7** and click **+25 Commander's Coins** in the upper ri
 ## Install
 
 1. Install [QuarterMaster](https://github.com/Gamiseus/QuarterMaster) for Mud and Blood.
-2. In **Mods > Browse**, search for **CheekisDebugMenuQM**. Alternatively, download the [v1.7.6 mod ZIP](https://github.com/cheekistrelok/MudandBloodDebugMenu/releases/download/v1.7.6/CheekisDebugMenuQM_v1.7.6.zip) and import it into QuarterMaster.
+2. In **Mods > Browse**, search for **CheekisDebugMenuQM**. Alternatively, download the [v1.7.7 mod ZIP](https://github.com/cheekistrelok/MudandBloodDebugMenu/releases/download/v1.7.7/CheekisDebugMenuQM_v1.7.7.zip) and import it into QuarterMaster.
 3. Enable the mod in your test profile, launch the game and press **F7**.
 
 ## Try a quick test
