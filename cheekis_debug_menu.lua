@@ -1645,6 +1645,11 @@ local structures = (function()
   end
 
   local function restoreAssets(p)
+    -- Recon missions are transient. Their debris canvases look like missing
+    -- save assets and each rebuilt decoration list can trigger biome probes.
+    -- Explicit F7 placements still load their assets in place().
+    local recon=rawget(_G,'ReconDebug')
+    if type(recon)=='table' and type(recon.profile)=='function' and recon.profile()==nil then return end
     if not p or (p==restoredPlayer and p.buildings==restoredBuildings
       and p.placeables==restoredPlaceables and p.deco==restoredDeco) then return end
     restoredPlayer,restoredBuildings,restoredPlaceables,restoredDeco=p,p.buildings,p.placeables,p.deco
