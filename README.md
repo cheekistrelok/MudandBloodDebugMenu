@@ -2,6 +2,8 @@
 
 Press **F7** at the main menu to set up a campaign test or open a blank battlefield. Press **F7** during a battle to place units, vehicles, pickups and structures, or to target support effects.
 
+In Trench mode, press **F7** and click **+25 Commander's Coins** in the upper right. Each click adds 25 spendable coins to your Classic profile. The game saves the new balance with your normal progress.
+
 **Use a separate test profile and back up your save first.** Campaign settings and Recon profile edits can change your progress. The menu is designed primarily for Campaign. Classic has dedicated tools, but wider Classic compatibility is untested.
 
 ## Install

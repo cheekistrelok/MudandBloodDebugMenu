@@ -1,5 +1,5 @@
 [manifest]
-version = "1.7.5"
+version = "1.7.6"
 priority = 40
 
 [publish]

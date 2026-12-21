@@ -3480,6 +3480,19 @@ local function drawMenu(g, w, h)
   g.setColor(0.72, 0.78, 0.79, 1)
   g.print('F7 to close  |  ' .. (onMap() and 'IN-GAME OPTIONS' or 'MENU OPTIONS'), x+21, y+52)
 
+  -- The spendable balance belongs to the Classic profile. Capture rewards
+  -- are provisional and must stay separate from debug grants.
+  local trench = currentPlayer()
+  if trench and trench.gameType == 1 and trench.mnb2SubGame == 8
+      and type(trench.trenchCoins) == 'number' then
+    clickable(g, "+25 Commander's Coins  (" .. trench.trenchCoins .. ")",
+      x+pw-309, y+19, 285, 35, function()
+        if currentPlayer() ~= trench or trench.gameType ~= 1 or trench.mnb2SubGame ~= 8 then return end
+        trench.trenchCoins = trench.trenchCoins + 25
+        toast("Commander's Coins +25  |  Balance " .. trench.trenchCoins)
+      end)
+  end
+
   if not onMap() then
     if menuSection == 'battle' then
       drawBattleConditionTools(g,x,y,pw,ph)
