@@ -4,6 +4,7 @@
 -- v1.7.2: A reusable Test Map with an isolated squad and field.
 -- v1.7.3: Leaving the Test Map from a button waits for the next update, so
 --         the click loop never runs on the restored menu's button list.
+-- v1.7.8: Pionier (engineer) on the Axis spawn page (Mud and Blood 1.0).
 -- v1.7.5 (Recon patch): the menu stays the front-most layer (its draw and
 --         input callbacks re-take the front if a mod loaded later wraps
 --         them, e.g. Recon's commander's table main menu), and a Recon page
@@ -49,6 +50,7 @@ local AXIS = {
   { label = 'Jager',            id = 'jager'         },
   { label = 'Luftwaffe',        id = 'luft'          },
   { label = 'Officer',          id = 'officer'       },
+  { label = 'Pionier (engineer)', id = 'pionier'     },
   { label = 'Sniper',           id = 'sniper'        },
   { label = 'SS',               id = 'ss'            },
   { label = 'Volksgrenadier',   id = 'vg'            },
@@ -2861,6 +2863,27 @@ local function spawnAxis(id, x, y)
     dude.maxHealth, dude.health = dude.maxHealth + 25, dude.health + 25
     dude.skill, dude.morale = dude.skill + 12, math.max(dude.morale, 80)
     equip(dude, 'stg44')
+  elseif id == 'pionier' then
+    -- Mud and Blood 1.0's combat engineer. The game only makes one by
+    -- converting a plain K98/MP40 rifleman (Pionier.roll), behind a campaign
+    -- stage or wave check and an ~8% roll; this gives the new rifleman the
+    -- same kit and flags directly. The game's own Pionier code then runs
+    -- him: look, trenches, repairs, Panzerfaust recovery and withdrawal.
+    if type(rawget(_G, 'Pionier')) ~= 'table' then
+      return false, 'Pioniers need Mud and Blood 1.0 or later.'
+    end
+    local p = currentPlayer()
+    dude.spec = ''
+    if type(dude.weapon) ~= 'table' or (dude.weapon.tag ~= 'k98' and dude.weapon.tag ~= 'mp40') then
+      equip(dude, 'k98')
+    end
+    dude.pionier, dude.name = 1, 'Pionier'
+    dude.shovel, dude.toolBox, dude.smoke = 1, 1, 1
+    dude.faust = (tonumber(dude.improvedFaust) or 0) > 0 and 0 or 1
+    if p and p.gameType == 0 and not p.mazocore then dude.pionierMine = 1 end
+    if type(dude.morale) == 'number' and type(dude.maxMorale) == 'number' then
+      dude.morale = math.min(dude.maxMorale, dude.morale + 10)
+    end
   elseif id == 'sniper' then
     dude.spec, dude.name = 'sniper', 'German sniper'
     dude.skill = math.max(dude.skill, 65)

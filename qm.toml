@@ -1,10 +1,10 @@
 [manifest]
-version = "1.7.7"
+version = "1.7.8"
 priority = 40
 
 [publish]
 repository = "cheekistrelok/MudandBloodDebugMenu"
-asset = "CheekisDebugMenuQM_v1.7.7.zip"
+asset = "CheekisDebugMenuQM_v1.7.8.zip"
 summary = "Press F7 to test Mud and Blood campaign mods with a debug menu, an isolated test map and Recon controls. Use a separate profile and back up your save."
 channel = "stable"
 
