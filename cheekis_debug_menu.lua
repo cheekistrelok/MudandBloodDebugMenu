@@ -634,6 +634,7 @@ local function appendDiscoveredSoldiers(addAllied,addAxis,addOther)
 end
 
 local function makeCatalogs()
+  if not shown then return end
   local loot,addLoot=listBuilder()
   local weapons,addWeapon=listBuilder()
   local allied,addAllied=listBuilder()
@@ -1524,6 +1525,7 @@ local structures = (function()
   end
 
   local function discover()
+    if not shown then return end
     local makers,spriteCount={},0
     for name,fn in pairs(_G) do
       if type(name)=='string' and type(fn)=='function' then
@@ -1579,7 +1581,7 @@ local structures = (function()
   end
 
   local function refresh(p)
-    if not p then return end
+    if not shown or not p then return end
     discover()
     capture(p,observedOptions,12,'battlefield')
     dirty=true
@@ -1811,7 +1813,7 @@ api.registerStructure = structures.register
 
 function api.refresh()
   catalogDirty=true
-  makeCatalogs()
+  if shown then makeCatalogs() end
 end
 for category,entries in pairs(registryBefore) do
   if type(entries)=='table' then
@@ -3636,8 +3638,8 @@ love.run = function(...)
   end
   love.keypressed = function(key, scancode, isrepeat, ...)
     if key == 'f7' then
-      if not shown then makeCatalogs() end
       shown = not shown
+      if shown then makeCatalogs() end
       biomeDropdown = false
       battleOpenSlot = nil
       menuSection = nil
@@ -3739,7 +3741,7 @@ love.run = function(...)
     if originalRelease then return originalRelease(mx,my,button,...) end
   end
   love.draw = function(...)
-    if onMap() then structures.restoreAssets(currentPlayer()) end
+    if shown and onMap() then structures.restoreAssets(currentPlayer()) end
     if originalDraw then originalDraw(...) end
     if not (love.graphics and love.graphics.push and love.graphics.pop) then return end
     local g = love.graphics
