@@ -652,6 +652,17 @@ local function makeCatalogs()
   for _,o in ipairs(BASE.axis) do addAxis(o) end
   for _,o in ipairs(BASE.vehicle_allied) do addAlliedVeh(o) end
   for _,o in ipairs(BASE.vehicle_axis) do addAxisVeh(o) end
+  local recon=rawget(_G,'ReconDebug')
+  if type(recon)=='table' and type(recon.spawnVehicle)=='function' then
+    local function carrier(id,label)
+      addAxisVeh({id=id,label=label..' (Recon)',spawn=function(x,y)
+        return recon.spawnVehicle(id,x,y)
+      end})
+    end
+    carrier('btr152','BTR-152')
+    carrier('zil151','ZIL-151')
+    carrier('zil151dshk','ZIL-151 DShK')
+  end
   for _,o in ipairs(BASE.support) do addSupport(o) end
 
   -- The actual playable pickup sprites are authoritative. Other mods can

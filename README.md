@@ -9,7 +9,7 @@ In Trench mode, press **F7** and click **+25 Commander's Coins** in the upper ri
 ## Install
 
 1. Install [QuarterMaster](https://github.com/Gamiseus/QuarterMaster) for Mud and Blood.
-2. In **Mods > Browse**, search for **CheekisDebugMenuQM**. Alternatively, download the [v1.7.8 mod ZIP](https://github.com/cheekistrelok/MudandBloodDebugMenu/releases/download/v1.7.8/CheekisDebugMenuQM_v1.7.8.zip) and import it into QuarterMaster.
+2. In **Mods > Browse**, search for **CheekisDebugMenuQM**. Alternatively, download the [v1.7.9 mod ZIP](https://github.com/cheekistrelok/MudandBloodDebugMenu/releases/download/v1.7.9/CheekisDebugMenuQM_v1.7.9.zip) and import it into QuarterMaster.
 3. Enable the mod in your test profile, launch the game and press **F7**.
 
 ## Try a quick test
@@ -35,6 +35,7 @@ Use the mouse wheel to browse long lists. The available choices depend on the ga
 
 - **Spawn soldiers** places Allied or Axis troops.
 - **Spawn vehicles** places vehicles controlled by the game's AI.
+  With a compatible Recon build, open **Axis vehicles** during a patrol to place a BTR-152, ZIL-151 or ZIL-151 DShK. The carrier starts on the road nearest your click, or at the clicked spot on a roadless map. One carrier can be active at a time.
 - **Spawn weapons** and **Spawn loot** put pickups on the ground.
 - **Spawn support** targets each click with an airburst, Dev blast, fire, smoke or a supply drop.
 - **Place structure** adds battlefield objects. Right-click, press **Esc** or press **F7** to stop placing them.
